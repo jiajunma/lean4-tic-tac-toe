@@ -1,6 +1,7 @@
 name = "tictactoe"
 version = "0.1.0"
 defaultTargets = ["TicTacToe"]
+testDriver = "MisereTests"
 
 [[lean_lib]]
 name = "TicTacToe"
@@ -13,3 +14,7 @@ globs = ["Palomar.+"]
 [[lean_lib]]
 name = "Audit"
 srcDir = "scripts"
+
+[[lean_lib]]
+name = "MisereTests"
+srcDir = "tests"

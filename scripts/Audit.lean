@@ -9,6 +9,7 @@ import all Palomar.Cubic.Ordinary.Six.Solution
 import all Palomar.Cubic.Ordinary.AtLeastSeven.Solution
 import all Palomar.Cubic.Misere.Solution
 import all TicTacToe
+import all TicTacToe.Play
 import all TicTacToe.«3D».Misere.Three.CubicMisere
 import all TicTacToe.«3D».Misere.Three.KernelSearch
 import all TicTacToe.«3D».Misere.Three.Certificate
@@ -82,6 +83,8 @@ import all TicTacToe.«2D».Misere.Three.Planar.Level7
 import all TicTacToe.«2D».Misere.Three.Planar.Level8
 import all TicTacToe.«2D».Misere.Three.Planar.Rules
 import all TicTacToe.«2D».Misere.Three.Planar.Semantics
+import all TicTacToe.«2D».Misere.Three.Planar.Board
+import all TicTacToe.«2D».Misere.Three.Planar.Tactic
 import all TicTacToe.«3D».Normal.Six.SixCube
 import all TicTacToe.«3D».Normal.Six.SixCube.Board
 import all TicTacToe.Common.Positional

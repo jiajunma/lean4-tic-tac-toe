@@ -6,6 +6,43 @@ This project gives Lean 4 proofs for ordinary and misère tic-tac-toe on squares
 
 ![An O blocks a full line on the ordinary six-cube. Three layers show X opening at the center of the misère cube and reflecting an O move. On the misère square, the center is marked D for draw and every other opening L for loss.](docs/figures/boards.svg)
 
+## Play and prove a 3×3 misère game
+
+Run `lake build TicTacToe.Play`, open [Demo.lean](Demo.lean) in the Lean editor and place the cursor on `#play_tictactoe`. **X starts. Whoever makes three in a row loses.**
+
+1. Ask “Which opening guarantees a draw?” Click a square in the Infoview. The answer stays hidden.
+2. Click **Prove result** to check the current position. **Insert proof** adds the example below the command.
+3. Try **Undo** or **Reset** for another opening. **Best move** plays one optimal move for the side to move. Check **Let Lean reply to X** to play against Lean.
+
+To start from a position, put a diagram or a named board after `#play_tictactoe`. For a one-click proof without the widget, use `#tictactoe` and accept the editor suggestion.
+
+```lean
+import TicTacToe.Play
+open Plane.Misere
+
+#play_tictactoe
+
+#tictactoe [board|
+  X . .
+  . . .
+  . . .
+]
+
+example : CanForceDraw
+  [board|
+    . . .
+    . X .
+    . . .
+  ] := by
+  solve_tictactoe
+```
+
+All claims are about **X**, even on O's turn. `CanForceDraw` means X can guarantee at least a draw. `IsDraw` means optimal play draws. `CanForceWin` means X can force a win. The tactic also proves their negations. Try moving the X in the example to a corner and adding `¬` before `CanForceDraw`.
+
+The [board macro and tactic](TicTacToe/2D/Misere/Three/Planar/Tactic.lean) turn a diagram into two checked masks and print it back as a diagram. The [proof](TicTacToe/2D/Misere/Three/Planar/Board.lean) connects minimax to `Plane.Forces` using `Plane.canForce_correct`. The tactic reuses the verified opening results and uses kernel reduction for later positions. The [widget](TicTacToe/Play.lean) asks the local Lean server to play moves and run the same tactic. It needs no external solver or JavaScript build.
+
+Run `lake test` for the [Lean regression tests](tests/MisereTests.lean). After building, `python3 scripts/check_misere_demo.py` compares legality, outcomes and best moves against an independent search of all 5,478 reachable positions.
+
 ## Definitions
 
 A board of side length $n$ in dimension $d$ has cells $\{0,\ldots,n-1\}^d$, with $d=2$ for a square and $d=3$ for a cube. A **full line** consists of the cells $p+tv$ for $t=0,\ldots,n-1$, where $v$ is a nonzero vector in $\{-1,0,1\}^d$ and every cell lies on the board. This includes axis-parallel lines, plane diagonals, and, on cubes, space diagonals. [Lean board geometry](TicTacToe/Common/Board.lean)
