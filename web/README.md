@@ -4,7 +4,12 @@
 
 Press 1–9 or click a square. **Prove result** asks Lean for the actual outcome.
 To test a conjecture instead, select a claim above the code. The URL records
-only the moves and language. The editor keeps your draft in memory while you switch views.
+the moves, language and whether the [five-claim comparison](https://jiajunma.github.io/tictactoe/?claims=1)
+is open. The editor keeps your draft in memory while you switch views.
+
+The comparison explains what X can guarantee against every reply, even on O's turn.
+It includes the quantifiers for `CanForceDraw` and its negation. Opening examples
+stay collapsed until you choose to reveal the answer.
 
 Open **Edit + Infoview** and move the caret through a proof. The pane shows Lean's
 tactic goals, expected types and diagnostics. **Run Lean** checks the document.

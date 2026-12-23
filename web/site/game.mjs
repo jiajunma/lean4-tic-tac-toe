@@ -39,8 +39,10 @@ export function optimal(x, o, turn) {
   return best
 }
 
-export const statements = {draw: 'IsDraw', oWins: '¬ CanForceDraw', xWins: 'CanForceWin',
-  safe: 'CanForceDraw'}
+export const statements = {
+  safe: 'CanForceDraw', oWins: '¬ CanForceDraw',
+  xWins: 'CanForceWin', noWin: '¬ CanForceWin', draw: 'IsDraw'
+}
 
 export function leanSource(cells, claim = 'auto') {
   const rows = [0, 3, 6].map(i => '  ' + cells.slice(i, i + 3).join(' ')).join('\n')

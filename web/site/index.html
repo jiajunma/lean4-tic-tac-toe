@@ -6,8 +6,8 @@
   <meta name="description" content="Play misère tic-tac-toe and check the outcome in your browser with Lean 4.36.0 WebAssembly.">
   <title>Misère tic-tac-toe · Lean 4</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=claims">
+  <script type="module" src="./app.mjs?v=claims"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,12 +54,13 @@
         <div class="toolbar">
           <h2 class="runtime"><span id="dot" aria-hidden="true"></span>Lean 4.36.0 <span id="state" role="status"></span></h2>
           <div class="select">
-            <select id="claim" aria-label="Choose a claim">
+            <select id="claim" aria-label="Choose a claim" aria-describedby="definition">
               <option value="auto" data-t="find">Find the outcome</option>
               <option value="safe" data-t="safe">X can avoid losing</option>
-              <option value="draw" data-t="draw">Optimal play draws</option>
-              <option value="xWins" data-t="xWins">X can force a win</option>
               <option value="oWins" data-t="oWins">O can force a win</option>
+              <option value="xWins" data-t="xWins">X can force a win</option>
+              <option value="noWin" data-t="noWin">X cannot force a win</option>
+              <option value="draw" data-t="draw">Optimal play draws</option>
             </select>
           </div>
         </div>
@@ -111,6 +112,39 @@
       </div>
       <p id="editor-tip" data-t="hint"></p>
     </section>
+    <details id="claims">
+      <summary>
+        <span class="meaning"><strong id="term"></strong> <span id="definition"></span></span>
+        <span class="compare" data-t="compare">Compare all five claims</span>
+      </summary>
+      <div class="guide">
+        <p data-t="perspective"></p>
+        <table aria-labelledby="claim-heading">
+          <thead>
+            <tr>
+              <th id="claim-heading" scope="col" data-t="statement">Lean claim</th>
+              <th scope="col" data-t="meaning">Meaning</th>
+              <th scope="col" data-t="optimal">Optimal result for X</th>
+            </tr>
+          </thead>
+          <tbody id="claim-rows"></tbody>
+        </table>
+        <p class="identity"><code>IsDraw b ↔ CanForceDraw b ∧ ¬ CanForceWin b</code></p>
+        <p data-t="distinction"></p>
+        <details class="logic">
+          <summary data-t="strategies">What do the quantifiers mean?</summary>
+          <p data-t="notation"></p>
+          <p><code>CanForceDraw b</code> <span class="quantified">↔ ∃ σ<sub>X</sub>, ∀ σ<sub>O</sub>, <span data-t="nonloss"></span></span></p>
+          <p><code>¬ CanForceDraw b</code> <span class="quantified">↔ ∀ σ<sub>X</sub>, ∃ σ<sub>O</sub>, <span data-t="defeat"></span></span></p>
+          <p data-t="determined"></p>
+        </details>
+        <details class="examples">
+          <summary data-t="examples">Opening examples · reveals the answer</summary>
+          <p data-t="openings"></p>
+          <p data-t="mistake"></p>
+        </details>
+      </div>
+    </details>
     <footer>
       <span data-t="local">Proofs run in your browser with WebAssembly.</span>
       <button id="about" data-t="about">How it works</button>

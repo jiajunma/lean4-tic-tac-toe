@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import createLean from '../dist/runtime/lean.mjs'
 import {runLean, verdict, checkSource} from '../dist/compiler.mjs'
-import {position, leanSource} from '../dist/game.mjs'
+import {position, leanSource, statements} from '../dist/game.mjs'
 
 const data = path => readFileSync(new URL('../dist/runtime/' + path, import.meta.url))
 const manifest = JSON.parse(data('manifest.json'))
@@ -53,4 +53,26 @@ test('one file can contain #play_tictactoe and repeated queries', async () => {
   assert.equal(output.code, 0)
   assert.equal(output.diagnostics.filter(d => d.data.includes("draw' depends on axioms")).length, 2)
   assert.ok(output.diagnostics.some(d => d.data === '("#play_tictactoe", 0, 0)'))
+})
+
+test('the five claims agree with the examples in the bilingual guide', async () => {
+  const examples = [
+    [[4], ['safe', 'noWin', 'draw']],           // X opens at the center.
+    [[0], ['oWins', 'noWin']],                 // X opens in a corner.
+    [[0, 4], ['safe', 'noWin', 'draw']],        // O gives up the win.
+    [[0, 3, 2, 4, 8, 7], ['safe', 'xWins']],   // X can win, hence can avoid losing.
+  ]
+  for (const [moves, trueClaims] of examples) {
+    for (const claim of Object.keys(statements)) {
+      const query = leanSource(position(moves).cells, claim)
+      const output = await run(checkSource(query, false))
+      if (trueClaims.includes(claim)) {
+        assert.equal(verdict(output, false).result, 'verdict')
+      } else {
+        assert.notEqual(output.code, 0)
+        assert.throws(() => verdict(output, false), /is false|false = true/)
+        process.exitCode = 0
+      }
+    }
+  }
 })
