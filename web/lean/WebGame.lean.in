@@ -1,0 +1,35 @@
+module
+prelude
+public import Init.Meta
+public import Init.Data.List.Count
+public import Init.Data.List.Perm
+public import Init.Data.List.Range
+public import Init.Data.Nat.Bitwise.Lemmas
+public import Init.TacticsExtra
+public import Init.RCases
+public import Init.ByCases
+public import Init.Syntax
+public import Init.PropLemmas
+public import Init.Ext
+public import Init.Data.Fin.Lemmas
+public import Init.Data.List.Nat.Range
+
+/-!
+Browser build of the three-square game. The generator inserts the definitions, geometric
+correctness proofs and X's thresholds from the 4.36 project here, without importing Std.
+-/
+@[expose] public section
+
+-- @rules
+
+-- @semantics
+end Plane
+
+-- @board
+
+-- Only the empty board and nine openings are expensive enough to cache. Check each
+-- equation in Lean during the Wasm build. Every later position reduces at play time.
+-- @openings
+
+end Plane.Misere
+end

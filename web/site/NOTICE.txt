@@ -1,0 +1,25 @@
+Misère tic-tac-toe in Lean
+https://github.com/jiajunma/lean4-tic-tac-toe/tree/codex/misere-tactic
+
+Game and geometric correctness proofs derived from The-Anh Vu-Le's
+Tic-tac-toe on squares and cubes, Apache-2.0.
+https://github.com/vltanh/lean4-tic-tac-toe
+The browser build uses a subset of the game, with a board macro,
+a solver tactic, and local commands for the web editor.
+See licenses/TicTacToe.txt.
+
+Lean 4.36.0, Apache-2.0
+https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Wasm32 compiler, Emscripten glue and Init modules from Qedium's Lean 4 port.
+https://github.com/Qedium/lean4-wasm/releases/tag/runtime-v4.36.0
+The web build repacks only the modules required by this example.
+See licenses/LICENSE.lean.txt, licenses/LICENSES.bundled.txt,
+licenses/LICENSE.libuv.txt and licenses/LICENSE.emscripten.txt.
+
+The language server uses the Apache-2.0 wasm32 glue adapter by Qedium.
+https://github.com/Qedium/lean-init-ide/blob/ddb4b1eac825d28439066adcd90091437dae2da0/src/runtime/lean-wasm32-glue.ts
+See licenses/LICENSE.ide.txt.
+
+CodeMirror and its dependencies
+https://codemirror.net/
+See licenses/Editor.txt.

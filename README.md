@@ -8,6 +8,8 @@ This project gives Lean 4 proofs for ordinary and misère tic-tac-toe on squares
 
 ## Play and prove a 3×3 misère game
 
+[Play in your browser](https://jiajunma.github.io/tictactoe/) · [中文](https://jiajunma.github.io/tictactoe/?lang=zh) · [WebAssembly build and tests](web/README.md)
+
 Run `lake build TicTacToe.Play`, open [Demo.lean](Demo.lean) in the Lean editor and place the cursor on `#play_tictactoe`. **X starts. Whoever makes three in a row loses.**
 
 1. Ask “Which opening guarantees a draw?” Click a square in the Infoview. The answer stays hidden.

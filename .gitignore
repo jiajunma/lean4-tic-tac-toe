@@ -7,3 +7,7 @@ __pycache__/
 **/docs/paper/*.aux
 **/docs/paper/*.log
 **/docs/paper/*.out
+
+/web/.cache/
+/web/dist/
+/web/node_modules/

@@ -1,0 +1,49 @@
+module
+prelude
+public meta import Init.Data.Stream
+public meta import Init.Data.ToString.Macro
+public meta import Init.Data.ToString.Basic
+public meta import Init.Data.String.Basic
+public import TicTacToe.WebGame
+public meta import TicTacToe.WebGame
+
+public meta section
+namespace Plane.Misere
+open Lean
+
+-- @syntax
+
+-- @unexpand
+
+/-- Prove a concrete claim by reducing it to the verified minimax recurrence. -/
+macro "solve_tictactoe" : tactic =>
+  `(tactic| (simp only [IsDraw, CanForceDraw, CanForceWin, search_correct,
+      opening0, opening1, opening2, opening4, opening8, opening16, opening32, opening64,
+      opening128, opening256] <;> decide +kernel))
+
+/-- Search chooses the proposition. Only a checked theorem can produce the required
+axiom report. Each browser request runs in a fresh Lean environment. -/
+macro "#tictactoe " b:term : command => do
+  let `([board| $a:tttRow $r:tttRow $c:tttRow]) := b
+    | Macro.throwErrorAt b "expected a board diagram"
+  let (x, o) ← parseRows a r c
+  let (name, claim) ←
+    if !search x o false then pure ("oWins", ← `(¬ CanForceDraw $b))
+    else if search x o true then pure ("xWins", ← `(CanForceWin $b))
+    else pure ("draw", ← `(IsDraw $b))
+  -- Separate repeated queries, including two diagrams with the same outcome.
+  let pos := (b.raw.getPos?.getD 0).byteIdx
+  let id := mkIdent (Name.str (Name.mkSimple s!"query{pos}") name)
+  let proof ← `(command| theorem $id : $claim := by solve_tictactoe)
+  let audit ← `(command| #print axioms $id)
+  return ⟨mkNullNode #[proof.raw, audit.raw]⟩
+
+/-- Send the checked masks to the web Infoview, which renders the interactive board. -/
+macro "#play_tictactoe" b:(term)? : command => do
+  let start ← match b with
+    | some t => pure t
+    | none => `([board| . . .  . . .  . . .])
+  `(command| #eval ("#play_tictactoe", Board.x $start, Board.o $start))
+
+end Plane.Misere
+end

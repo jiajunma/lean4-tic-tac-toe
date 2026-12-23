@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Play misère tic-tac-toe and check the outcome in your browser with Lean 4.36.0 WebAssembly.">
+  <title>Misère tic-tac-toe · Lean 4</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 0 12h-2" transform="translate(0 -2)"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3.5 4.5v6h6M4 10a8.5 8.5 0 1 1 1.5 7"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4.3c0-1 .7-1.4 1.6-.9l12.3 7.7c.8.5.8 1.3 0 1.8L7.6 20.6c-.9.5-1.6.1-1.6-.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wide">
+      <div class="brand"><img src="./mark.svg" alt="" width="32" height="32"><span data-t="title">Misère tic-tac-toe</span></div>
+      <nav>
+        <button id="language" lang="zh-CN">中文</button>
+        <a class="source" href="https://github.com/jiajunma/lean4-tic-tac-toe/tree/codex/misere-tactic/web" target="_blank" rel="noopener">
+          <span data-t="source">Source</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-t="question">Which opening guarantees a draw?</h1>
+      <p id="rule"><b class="x">X</b> goes first. The first player to make three in a row <strong>loses</strong>.</p>
+    </div>
+    <div class="workspace" id="playground">
+      <section class="game">
+        <div class="toolbar">
+          <h2 id="turn" aria-live="polite"></h2>
+          <div class="controls">
+            <button id="undo" disabled><svg aria-hidden="true"><use href="#undo-icon"/></svg><span data-t="undo">Undo</span></button>
+            <button id="reset" disabled><svg aria-hidden="true"><use href="#reset-icon"/></svg><span data-t="reset">Reset</span></button>
+          </div>
+        </div>
+        <div id="board" role="group"></div>
+        <div class="toolbar game-actions">
+          <label class="auto"><input id="auto" type="checkbox" role="switch"><span class="toggle"></span><span data-t="auto">Auto-reply as O</span></label>
+          <button id="best" class="outline"><svg aria-hidden="true"><use href="#bulb"/></svg><span data-t="best">Best move</span></button>
+        </div>
+      </section>
+      <section class="proof">
+        <div class="toolbar">
+          <h2 class="runtime"><span id="dot" aria-hidden="true"></span>Lean 4.36.0 <span id="state" role="status"></span></h2>
+          <div class="select">
+            <select id="claim" aria-label="Choose a claim">
+              <option value="auto" data-t="find">Find the outcome</option>
+              <option value="safe" data-t="safe">X can avoid losing</option>
+              <option value="draw" data-t="draw">Optimal play draws</option>
+              <option value="xWins" data-t="xWins">X can force a win</option>
+              <option value="oWins" data-t="oWins">O can force a win</option>
+            </select>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="file">
+            <span class="filename"><span class="lambda">λ</span> Demo.lean</span>
+            <div class="controls">
+              <button id="edit" data-t="edit">Edit + Infoview</button>
+              <button id="copy"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span data-t="copy">Copy</span></button>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="code"></code></pre>
+          <div id="response" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <button id="prove" class="primary"><svg aria-hidden="true"><use href="#play-icon"/></svg><span data-t="prove">Prove result</span></button>
+      </section>
+    </div>
+    <section id="bench" hidden>
+      <div class="toolbar desk">
+        <button id="back" class="outline" data-t="back">← Back to game</button>
+        <div class="controls">
+          <button id="load" data-t="load">Use current board</button>
+          <button id="play-position" data-t="play">Play diagram</button>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="script">
+          <div class="file">
+            <span class="filename"><span class="lambda">λ</span> Demo.lean</span>
+            <button id="copy-editor"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span data-t="copy">Copy</span></button>
+          </div>
+          <div id="edit-area"></div>
+          <div class="foot">
+            <span id="position"></span>
+            <button id="run" class="primary"><svg aria-hidden="true"><use href="#play-icon"/></svg><span data-t="run">Run Lean</span></button>
+          </div>
+        </section>
+        <section class="infoview">
+          <div class="file">
+            <h2>Infoview</h2>
+            <span id="lsp-state" role="status"></span>
+          </div>
+          <div id="lean-info">
+            <h3 data-t="goals">Tactic state</h3>
+            <pre id="goals"></pre>
+            <div id="messages"></div>
+          </div>
+        </section>
+      </div>
+      <p id="editor-tip" data-t="hint"></p>
+    </section>
+    <footer>
+      <span data-t="local">Proofs run in your browser with WebAssembly.</span>
+      <button id="about" data-t="about">How it works</button>
+    </footer>
+    <noscript>Enable JavaScript to play and run Lean.</noscript>
+  </main>
+  <dialog id="info" aria-labelledby="dialog-title">
+    <button id="close" aria-label="Close">×</button>
+    <h2 id="dialog-title"></h2>
+    <div id="explanation"></div>
+    <p class="links">
+      <a href="./TicTacToe/Play.lean" target="_blank" rel="noopener" data-t="macro">Macro source</a>
+      <a href="./TicTacToe/WebGame.lean" target="_blank" rel="noopener" data-t="theory">Game proofs</a>
+      <a href="./NOTICE.txt" target="_blank" rel="noopener" data-t="credits">Credits</a>
+    </p>
+  </dialog>
+</body>
+</html>

@@ -20,13 +20,11 @@ syntax ident : tttCell
 declare_syntax_cat tttRow
 syntax tttCell ppHardSpace tttCell ppHardSpace tttCell : tttRow
 
-/-- Nine cells in reading order. X starts, O replies, and a dot is empty. -/
-macro:max "[board|" ppLine a:tttRow ppLine b:tttRow ppLine c:tttRow ppDedent(ppLine) "]" :
-    term => do
+private def parseRows (a b c : TSyntax `tttRow) : MacroM (Nat × Nat) := do
   let cells := #[a, b, c].flatMap fun row => row.raw.getArgs
   let mut x := 0
   let mut o := 0
-  for cell in cells, i in [:9] do
+  for cell in cells, i in List.range 9 do
     match (⟨cell⟩ : TSyntax `tttCell) with
     | `(tttCell| .) => pure ()
     | `(tttCell| $id:ident) =>
@@ -39,6 +37,12 @@ macro:max "[board|" ppLine a:tttRow ppLine b:tttRow ppLine c:tttRow ppDedent(ppL
     if count x != count o && count x != count o + 1 then
       Macro.throwError s!"X starts and players alternate. Found {count x} X and {count o} O."
     Macro.throwError "play must stop as soon as a player makes a line"
+  return (x, o)
+
+/-- Nine cells in reading order. X starts, O replies, and a dot is empty. -/
+macro:max "[board|" ppLine a:tttRow ppLine b:tttRow ppLine c:tttRow ppDedent(ppLine) "]" :
+    term => do
+  let (x, o) ← parseRows a b c
   `(Board.mk $(quote x) $(quote o) (by decide))
 
 -- Restore the diagram in goals, error messages and generated code.
